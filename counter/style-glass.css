@@ -1,0 +1,234 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* BODY */
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden; /* cegah scroll horizontal */
+}
+
+body {
+  background: url(images/bg.jpg) no-repeat center center fixed;
+  background-size: cover;
+  color: #e0e0e0;
+  display: flex;
+  min-height: 100vh;
+  overflow-y: hidden; /* hilangkan scroll vertikal juga */
+}
+
+/* GLASS EFFECT GLOBAL */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 280px;
+  padding: 20px;
+  overflow-y: auto;
+  border-radius: 14px 0 0 14px;
+  flex-shrink: 0; /* supaya sidebar tidak mengecil */
+}
+.sidebar.glass { }
+
+.sidebar h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #f0f0f0;
+  text-shadow: 0 5px 15px rgba(2, 1, 13, 0.805);
+}
+.sidebar table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sidebar td {
+  padding: 10px;
+  font-size: 20px;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 5px 15px rgba(2, 1, 13, 0.805);
+}
+.sidebar button {
+  background: rgba(255, 255, 255, 0.282);
+  border: none;
+  padding: 6px 12px;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.sidebar button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(245,132,54,0.4);
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  min-width: 0; /* cegah overflow flex */
+}
+
+/* TOP BAR */
+.top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+}
+.top-bar button {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  padding: 12px 24px;
+  font-size: 18px;
+  color: white;
+  text-shadow: 0 5px 15px rgba(2, 1, 13, 0.805);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.top-bar button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(245,132,54,0.4);
+}
+
+/* NEXT BOX */
+.next-box {
+  width: 260px;
+  height: 200px;
+  border-radius: 14px;
+  text-align: center;
+  padding: 10px;
+  margin-bottom: 30px;
+  text-shadow: 0 5px 15px rgba(2, 1, 13, 0.805);
+}
+.next-box.glass { }
+.next-box h2 { margin-bottom: 35px;
+  text-shadow: 0 5px 15px rgba(2, 1, 13, 0.805); }
+
+/* DISPLAY */
+.display-antrian {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 900px;
+}
+.display-antrian.glass { }
+.display-antrian h1 {
+  font-size: 140px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 5px 15px rgba(2, 1, 13, 0.805);
+}
+
+/* ACTION BUTTONS */
+.actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.actions form button,
+.actions button {
+  background: rgba(255, 255, 255, 0.282);
+  color: white;
+  text-shadow: 0 5px 15px rgba(2, 1, 13, 0.805);
+  padding: 12px 22px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.actions button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(66,63,144,0.4);
+}
+
+/* CATATAN */
+.notes {
+  margin-top: 30px;
+  width: 80%;
+  padding: 20px;
+  border-radius: 14px;
+}
+.notes.glass { }
+.notes h2 {
+  margin-bottom: 15px;
+  font-size: 22px;
+  color: #f0f0f0;
+  text-shadow: 0 5px 15px rgba(2, 1, 13, 0.805);
+}
+.notes ul {
+  list-style: none;
+}
+.notes ul li {
+  margin-bottom: 10px;
+  font-size: 16px;
+  padding-left: 24px;
+  position: relative;
+  color: #ffffff;
+}
+.notes ul li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #10b981;
+  font-weight: bold;
+}
+
+/* LOGO */
+.sidebar img.logo {
+  max-width: 250px;
+  margin-bottom: 15px;
+  /* filter: brightness(0) invert(1); */
+}
+
+/* ==== Footer Glassmorph ==== */
+footer.glass-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+  color: #fff;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 14px;
+  z-index: 10;
+}
+footer.glass-footer a {
+    color: #fff;
+    font-size: 15px;
+    text-decoration: none;
+    
+}
+
+/* Tambahkan sedikit ruang di bawah konten agar tidak tertutup footer */
+body {
+  padding-bottom: 60px;
+}

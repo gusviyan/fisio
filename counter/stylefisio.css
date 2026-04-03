@@ -1,0 +1,132 @@
+body {
+ background: url(images/backgound.jpg) no-repeat center center fixed;
+ background-size: cover;
+  color: #e0e0e0;
+  display: fixed;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+    overflow-y: hidden; /* hilangkan scroll vertikal juga */
+
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* GLASS EFFECT */
+.glass {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 30%;
+  margin: 15px;
+  overflow-y: auto;
+}
+
+.filter-box {
+  margin-bottom: 10px;
+}
+
+.filter-box button {
+  margin: 3px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #334155;
+  color: white;
+}
+
+.filter-box button.active {
+  color: rgb(255, 255, 255);
+  background: rgba(35, 203, 229, 0.475);
+}
+
+.filter-label {
+  margin: 5px 0;
+}
+
+/* TABLE */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 10px;
+  text-align: center;
+}
+
+.table tr:nth-child(even) {
+  background: rgba(255,255,255,0.05);
+}
+
+/* MAIN */
+.main {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 15px;
+}
+
+/* DISPLAY */
+.display-antrian h1 {
+  font-size: 80px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* BUTTONS */
+button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-call { background: #3b82f6; color: white; }
+.btn-clear { background: #22c55e; }
+.btn-hold { background: #f59e0b; }
+.btn-audio { background: #8b5cf6; color: white; }
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==== Footer Glassmorph ==== */
+footer.glass-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+  color: #fff;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 14px;
+  z-index: 10;
+}
+footer.glass-footer a {
+    color: #fff;
+    font-size: 15px;
+    text-decoration: none;
+    
+}
+
+/* Tambahkan sedikit ruang di bawah konten agar tidak tertutup footer */
+body {
+  padding-bottom: 60px;
+}
