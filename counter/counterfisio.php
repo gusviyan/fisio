@@ -30,18 +30,14 @@ $(function(){
 </script>
 
 <style>
-.hold { background: rgba(255,165,0,0.2); }
-.badge-hold {
-  background: orange;
-  color: black;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 12px;
-}
+
+
+
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <!-- SIDEBAR -->
@@ -61,29 +57,44 @@ foreach($filters as $f){
 <p>Filter: <b><?= $filter ?></b></p>
 
 <table class="table">
-<tr><th>No</th><th>Status</th><th>Aksi</th></tr>
+<tr>
+  <th>No</th>
+  <th>Antrian</th>
+  <th>Status</th>
+  <th>Aksi</th>
+</tr>
 
 <?php
-$where = "WHERE status IN (0,2)";
+$where = "WHERE status IN (0,2) AND panggil=0"; 
 if($filter != "ALL") $where .= " AND prefix='$filter'";
 
-$q = query("SELECT * FROM tbl_fisio $where ORDER BY id ASC");
+$q = query("SELECT * FROM tbl_fisio $where ORDER BY id ASC LIMIT 50");
+
+$no_urut = 1;
 
 while($r=mysqli_fetch_assoc($q)){
   $no = str_pad($r['no_antrian'],3,"0",STR_PAD_LEFT);
   $isHold = ($r['status']==2);
 
-  echo "<tr class='".($isHold?"hold":"")."'>
+  echo "<tr data-id='{$r['id']}' class='".($isHold?"hold":"")."'>
+    <td>$no_urut</td>
     <td>{$r['prefix']}{$no}</td>
     <td>".($isHold?"<span class='badge-hold'>HOLD</span>":"")."</td>
-    <td>
-      <a href='counterfisio.php?act=call&id={$r['id']}&filter=$filter'>
-        <button>Panggil</button>
-              <a href='counterfisio.php?act=clear&id={$r['id']}&filter=$filter'>
-        <button>Clear</button>
-      </a>
-    </td>
+<td>
+
+  <a href='counterfisio.php?act=call&id={$r['id']}&filter=$filter'>
+    <button class='btn-call'>Panggil</button>
+  </a>
+
+  <button class='btn-clear'
+    onclick='clearRow({$r['id']})'>
+    Clear
+  </button>
+
+</td>
   </tr>";
+
+  $no_urut++;
 }
 ?>
 </table>
@@ -103,7 +114,6 @@ if($act=="call"){
 
   $id = intval($_GET['id']);
 
-  // ambil data dulu
   $p = mysqli_fetch_assoc(mysqli_query($conn,
     "SELECT * FROM tbl_fisio WHERE id=$id"
   ));
@@ -112,7 +122,7 @@ if($act=="call"){
 
     $prefix = $p['prefix'];
 
-    // ✅ reset hanya prefix ini
+    // reset hanya prefix ini
     mysqli_query($conn,
       "UPDATE tbl_fisio SET panggil=0 WHERE prefix='$prefix'"
     );
@@ -130,19 +140,22 @@ if($act=="call"){
       echo "<div class='badge-hold'>ANTRIAN HOLD</div>";
     }
 
-    echo "<div class='actions'>
-      <form method=POST action='aksi_panggil.php?act=clear&id=$id'>
-        <button>Clear</button>
-      </form>
+echo "<div class='actions'>
 
-      <form method=POST action='aksi_panggil.php?act=hold&id=$id'>
-        <button>Hold</button>
-      </form>
+  <form method='POST' action='aksi_panggil.php?act=hold&id=$id'>
+    <button class='btn-hold'>Hold</button>
+  </form>
 
-      <button onclick='playAudio({$p['no_antrian']},\"{$prefix}\")'>
-        Play Audio
-      </button>
-    </div>";
+  <form method='POST' action='aksi_panggil.php?act=clear&id=$id'>
+    <button class='btn-clear'>Clear</button>
+  </form>
+
+  <button class='btn-audio'
+    onclick='playAudio({$p['no_antrian']},\"{$prefix}\",{$id})'>
+    🔊 Audio
+  </button>
+
+</div>";
 
   } else {
     echo "<h1>Data tidak ditemukan</h1>";
@@ -160,12 +173,12 @@ if($act=="call"){
 <audio id="container" autoplay></audio>
 <script src="audiofisio.js"></script>
 
-</body>
-
-  <!-- ==== Footer ==== -->
+<!-- FOOTER -->
 <footer class="glass-footer">
-      <a href=https://gusviyan.github.io/portofolio/ target="_blank" rel="noopener noreferrer">© 2026 Gusviyan - IT Dept RS Permata Pamulang | All Rights Reserved</a>
+  <a href="https://gusviyan.github.io/portofolio/" target="_blank">
+    © 2026 Gusviyan - IT Dept RS Permata Pamulang
+  </a>
 </footer>
+
 </body>
-</html>
 </html>
