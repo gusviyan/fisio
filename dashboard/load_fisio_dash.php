@@ -1,12 +1,14 @@
 <?php
 include "koneksi.php";
 
-$prefix = $_GET['prefix'] ?? 'FA';
+$prefix = $_GET['prefix'] ?? 'FT';
 
 $q = mysqli_query($conn,"
 SELECT * FROM tbl_fisio 
-WHERE prefix='$prefix' AND panggil=1
-ORDER BY id DESC LIMIT 1
+WHERE prefix='$prefix' 
+AND (panggil=1 OR status=1)
+ORDER BY id DESC 
+LIMIT 1
 ");
 
 if($r = mysqli_fetch_assoc($q)){

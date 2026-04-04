@@ -10,8 +10,8 @@ date_default_timezone_set('Asia/Bangkok');
 $p = strtoupper($_GET['p'] ?? 'A');
 
 // validasi
-$valid = ['A','B','C','D'];
-if (!in_array($p, $valid)) $p = 'A';
+$valid = ['T','D','G','O','W'];
+if (!in_array($p, $valid)) $p = 'T';
 
 // set prefix & label
 $prefix = "F".$p;       // FA, FB, FC, FD

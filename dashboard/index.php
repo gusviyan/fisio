@@ -7,10 +7,11 @@
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 function loadFisio() {
-  $("#fa").load("load_fisio_dash.php?prefix=FA");
-  $("#fb").load("load_fisio_dash.php?prefix=FB");
-  $("#fc").load("load_fisio_dash.php?prefix=FC");
+  $("#fT").load("load_fisio_dash.php?prefix=FT");
   $("#fd").load("load_fisio_dash.php?prefix=FD");
+  $("#fg").load("load_fisio_dash.php?prefix=FG");
+  $("#fo").load("load_fisio_dash.php?prefix=FO");
+  $("#fw").load("load_fisio_dash.php?prefix=FW");
 }
 
 $(function(){
@@ -30,16 +31,16 @@ $(function(){
     <!-- Kolom kiri -->
     <div class="left">
       <div class="box">
-        <h1>FISIO A</h1>
-        <div id="fa">-</div>
+        <h1>FISO - Tindakan Konsultasi</h1>
+        <div id="ft">-</div>
       </div>
       <div class="box">
-        <h1>FISIO B</h1>
-        <div id="fb">-</div>
+        <h1>FISIO - Tindakan Dokter</h1>
+        <div id="fd">-</div>
       </div>
       <div class="box">
-        <h1> </h1>
-        <div ></div>
+        <h1>FISIO - Fisioterapi Pagi</h1>
+        <div id="fg">-</div>
       </div>
     </div>
 
@@ -50,12 +51,12 @@ $(function(){
       </div>
       <div class="bottom-row">
         <div class="box">
-          <h1>FISIO C</h1>
-          <div id="fc">-</div>
+          <h1>FISIO - Okupasi Tindakan</h1>
+          <div id="fo">-</div>
         </div>
         <div class="box">
-          <h1>FISIO D</h1>
-          <div id="fd">-</div>
+          <h1>FISIO - Terapi Wicara</h1>
+          <div id="fw">-</div>
         </div>
       </div>
     </div>

@@ -10,13 +10,20 @@ function query($sql){
 
 $act    = $_GET['act'] ?? '';
 $filter = $_GET['filter'] ?? 'ALL';
-?>
 
+$filters = [
+  "ALL" => "Semua",
+  "FT"  => "Tindakan Konsultasi",
+  "FD"  => "Tindakan Dokter",
+  "FG"  => "Fisio Pagi",
+  "FO"  => "Tindakan Okupasi",
+  "FW"  => "Terapi Wicara"
+];
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Counter Fisio</title>
 
 <script src="index_files/jquery.min.js"></script>
@@ -24,20 +31,39 @@ $filter = $_GET['filter'] ?? 'ALL';
 
 <script>
 $(function(){ 
+  loadSidebar();
   $('#auto').load('load_fisio.php?filter=<?= $filter ?>'); 
-  setInterval(()=>$('#auto').load('load_fisio.php?filter=<?= $filter ?>'),2000); 
+
+  setInterval(()=>{
+    $('#auto').load('load_fisio.php?filter=<?= $filter ?>');
+  },2000); 
 });
+
+// reload sidebar
+function loadSidebar(){
+  $(".sidebar").load("counterfisio.php .sidebar > *");
+}
+
+// HOLD
+function holdRow(id){
+  fetch(`aksi_panggil.php?act=hold&id=${id}`)
+  .then(()=>{
+    loadSidebar(); // refresh sidebar
+  });
+}
+
+// CLEAR
+function clearRow(id){
+  fetch(`aksi_panggil.php?act=clear&id=${id}`)
+  .then(()=>{
+    loadSidebar();
+  });
+}
 </script>
 
-<style>
-
-
-
-</style>
 </head>
 
 <body>
-
 <div class="container">
 
 <!-- SIDEBAR -->
@@ -46,15 +72,25 @@ $(function(){
 
 <div class="filter-box">
 <?php
-$filters = ["ALL","FA","FB","FC","FD"];
-foreach($filters as $f){
-  $active = ($filter==$f) ? "active" : "";
-  echo "<a href='?filter=$f'><button class='$active'>$f</button></a>";
+foreach($filters as $kode => $label){
+  $active = ($filter==$kode) ? "active" : "";
+
+  echo "<a href='?filter=$kode'>
+    <button class='$active'>
+      <div class='kode'>$kode</div>
+    </button>
+  </a>";
 }
 ?>
 </div>
 
-<p>Filter: <b><?= $filter ?></b></p>
+<p>
+Filter: 
+<b>
+<?= $filter ?>
+<?= ($filter!="ALL") ? " - ".$filters[$filter] : "" ?>
+</b>
+</p>
 
 <table class="table">
 <tr>
@@ -65,7 +101,7 @@ foreach($filters as $f){
 </tr>
 
 <?php
-$where = "WHERE status IN (0,2) AND panggil=0"; 
+$where = "WHERE (status=0 OR status=2) AND panggil=0";
 if($filter != "ALL") $where .= " AND prefix='$filter'";
 
 $q = query("SELECT * FROM tbl_fisio $where ORDER BY id ASC LIMIT 50");
@@ -76,22 +112,15 @@ while($r=mysqli_fetch_assoc($q)){
   $no = str_pad($r['no_antrian'],3,"0",STR_PAD_LEFT);
   $isHold = ($r['status']==2);
 
-  echo "<tr data-id='{$r['id']}' class='".($isHold?"hold":"")."'>
+  echo "<tr>
     <td>$no_urut</td>
     <td>{$r['prefix']}{$no}</td>
     <td>".($isHold?"<span class='badge-hold'>HOLD</span>":"")."</td>
-<td>
-
-  <a href='counterfisio.php?act=call&id={$r['id']}&filter=$filter'>
-    <button class='btn-call'>Panggil</button>
-  </a>
-
-  <button class='btn-clear'
-    onclick='clearRow({$r['id']})'>
-    Clear
-  </button>
-
-</td>
+    <td>
+      <a href='counterfisio.php?act=call&id={$r['id']}&filter=$filter'>
+        <button class='btn-call'>Call</button>
+      </a>
+    </td>
   </tr>";
 
   $no_urut++;
@@ -122,12 +151,10 @@ if($act=="call"){
 
     $prefix = $p['prefix'];
 
-    // reset hanya prefix ini
     mysqli_query($conn,
-      "UPDATE tbl_fisio SET panggil=0 WHERE prefix='$prefix'"
+      "UPDATE tbl_fisio SET panggil=0 WHERE prefix='$prefix' AND panggil=1"
     );
 
-    // set yang dipanggil
     mysqli_query($conn,
       "UPDATE tbl_fisio SET panggil=1 WHERE id=$id"
     );
@@ -140,27 +167,20 @@ if($act=="call"){
       echo "<div class='badge-hold'>ANTRIAN HOLD</div>";
     }
 
-echo "<div class='actions'>
+    echo "<div class='actions'>
 
-  <form method='POST' action='aksi_panggil.php?act=hold&id=$id'>
-    <button class='btn-hold'>Hold</button>
-  </form>
+      <button class='btn-hold' onclick='holdRow($id)'>Hold</button>
 
-  <form method='POST' action='aksi_panggil.php?act=clear&id=$id'>
-    <button class='btn-clear'>Clear</button>
-  </form>
+      <button class='btn-clear' onclick='clearRow($id)'>Clear</button>
 
-  <button class='btn-audio'
-    onclick='playAudio({$p['no_antrian']},\"{$prefix}\",{$id})'>
-    🔊 Audio
-  </button>
+      <button class='btn-audio'
+        onclick='playAudio({$p['no_antrian']},\"{$prefix}\",{$id})'>
+        🔊 Audio
+      </button>
 
-</div>";
+    </div>";
 
-  } else {
-    echo "<h1>Data tidak ditemukan</h1>";
   }
-
 } else {
   echo "<h1>Silakan pilih nomor</h1>";
 }
@@ -172,13 +192,6 @@ echo "<div class='actions'>
 
 <audio id="container" autoplay></audio>
 <script src="audiofisio.js"></script>
-
-<!-- FOOTER -->
-<footer class="glass-footer">
-  <a href="https://gusviyan.github.io/portofolio/" target="_blank">
-    © 2026 Gusviyan - IT Dept RS Permata Pamulang
-  </a>
-</footer>
 
 </body>
 </html>
